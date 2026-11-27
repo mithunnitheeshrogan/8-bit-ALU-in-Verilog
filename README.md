@@ -3,7 +3,7 @@
 A parameterised, purely combinational ALU written in Verilog, verified against an independent reference model across **every possible input and opcode combination (524,288 vectors)**.
 
 ![Verilog](https://img.shields.io/badge/HDL-Verilog-blue)
-![Simulator](https://img.shields.io/badge/Sim-ModelSim%20%7C%20Icarus-green)
+
 ![Status](https://img.shields.io/badge/Tests-0%20errors-brightgreen)
 
 ---
@@ -135,40 +135,7 @@ vsim -c -do "do run.do; quit -f"
 
 `run.do` compiles the RTL and testbench, opens the wave window (GUI only) and runs to completion.
 
-### Option B: Icarus Verilog (free)
-
-```bash
-iverilog -g2005 -o alu.vvp rtl/alu.v tb/tb_alu.v
-vvp alu.vvp
-```
-
-Optional waveform dump (the file is large because of the exhaustive sweep):
-
-```bash
-iverilog -g2005 -DVCD -o alu.vvp rtl/alu.v tb/tb_alu.v
-vvp alu.vvp
-gtkwave tb_alu.vcd
-```
-
----
-
-## Limitations
-
-- The RTL is parameterised by `WIDTH`, but the testbench reference model is written for **8 bits** (it uses fixed bit positions and constants), so the testbench only validates `WIDTH = 8`.
-- The design is purely combinational. There is no clock, so pipelining and timing closure are not covered here.
-
----
-
-## Possible Extensions
-
-- Shift and rotate operations
-- Generalise the testbench to any `WIDTH`
-- Synthesise and report area / timing for a target library
-- Add a registered (pipelined) version
-
----
 
 ## Author
 
-**Mithun**
-[GitHub](https://github.com/your-username) · [LinkedIn](https://www.linkedin.com/in/your-profile)
+**Mithun Nitheesh Rogan**
